@@ -1,0 +1,4 @@
+"Epic","Feature","Story","FAILED","BROKEN","PASSED","SKIPPED","UNKNOWN"
+"","Connect API Orders endpoint","GetOrder_TC_01_Verify if the Connect API get orders endpoint is working as expected when the order details are provided","0","0","1","0","0"
+"","Connect API Orders endpoint","GetOrder_TC_02_Verify if the Connect API get orders endpoint is working as expected when the order details are not provided","0","0","1","0","0"
+"","Connect API Regulatory Details endpoint","AddRegulatoryAddressDetails_TC_01_Verify if the Connect API add regulatory details endpoint is working as expected when address is provided","0","0","1","0","0"

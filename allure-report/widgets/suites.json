@@ -1,0 +1,1 @@
+{"total":2,"items":[{"uid":"d4cd18d145d9a4e63bb8bd31438c9b69","name":"Connect API Orders endpoint","statistic":{"failed":0,"broken":0,"skipped":0,"passed":2,"unknown":0,"total":2}},{"uid":"037638e6a49b96cc0efd17676e30133a","name":"Connect API Regulatory Details endpoint","statistic":{"failed":0,"broken":0,"skipped":0,"passed":1,"unknown":0,"total":1}}]}

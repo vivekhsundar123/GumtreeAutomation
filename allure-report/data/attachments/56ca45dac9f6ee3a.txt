@@ -1,0 +1,1642 @@
+Request Details:
+Endpoint: POST https://a1674-booking-test-data-gen.dev.app.qfplatform.net/v1/orders/create
+Query Parameters: null
+Headers: null
+Request Body: {
+  "commercialFareFamilies" : [ "AUINTECO", "AUINTBUS" ],
+  "itineraries" : [ {
+    "originLocationCode" : "SYD",
+    "destinationLocationCode" : "AKL",
+    "departureDateTime" : "2025-12-04T00:00Z",
+    "isRequestedBound" : false,
+    "directFlights" : true
+  }, {
+    "originLocationCode" : "AKL",
+    "destinationLocationCode" : "SYD",
+    "departureDateTime" : "2026-01-03T00:00Z",
+    "isRequestedBound" : true,
+    "directFlights" : true
+  } ],
+  "passengers" : {
+    "noOfAdults" : 1,
+    "noOfChildren" : 0,
+    "noOfInfant" : 0
+  }
+}
+Response Details: 
+Response Status Code: 201
+Response Body: {
+    "data": {
+        "orderId": "FBJ3M4",
+        "lastName": "Luettgen"
+    },
+    "errors": [
+        
+    ],
+    "warnings": [
+        
+    ]
+}
+Request Details:
+Endpoint: POST https://a1674-connect-api-test.dev.app.qfplatform.net/v1/orders/search
+Query Parameters: null
+Headers: null
+Request Body: {
+  "orderId" : "FBJ3M4",
+  "lang" : null,
+  "lastName" : "Luettgen",
+  "firstName" : null,
+  "showOrderEligibilities" : true,
+  "include" : null,
+  "checkServicesAndSeatsIssuanceCurrency" : false
+}
+Response Details: 
+Response Status Code: 200
+Response Body: {
+    "warnings": [
+        {
+            "code": "41713",
+            "title": "TICKET RECONCILIATION NEEDED",
+            "detail": "Ticket reconciliation needed"
+        },
+        {
+            "code": "65021",
+            "title": "ORDER CONTAINS UNCONFIRMED PAYMENT RECORDS",
+            "detail": "The following payments records are not confirmed: FPT15"
+        }
+    ],
+    "data": {
+        "id": "FBJ3M4",
+        "creationPointOfSale": {
+            "pointOfSaleId": "SYDQF08WW",
+            "countryCode": "AU"
+        },
+        "creationDateTime": "2025-08-06T00:27:00.000Z",
+        "lastModificationDateTime": "2025-08-06T00:27:00.000Z",
+        "expirationDateTime": "2025-08-07T00:27:00.000Z",
+        "isGroupBooking": false,
+        "air": {
+            "prices": {
+                "unitPrices": [
+                    {
+                        "travelerIds": [
+                            "PT2"
+                        ],
+                        "flightIds": [
+                            "ST1",
+                            "ST2"
+                        ],
+                        "prices": [
+                            {
+                                "base": {
+                                    "value": 61000,
+                                    "currencyCode": "AUD"
+                                },
+                                "total": {
+                                    "value": 87778,
+                                    "currencyCode": "AUD"
+                                },
+                                "taxes": [
+                                    {
+                                        "value": 7000,
+                                        "currencyCode": "AUD",
+                                        "code": "AUDP"
+                                    },
+                                    {
+                                        "value": 8378,
+                                        "currencyCode": "AUD",
+                                        "code": "WYDE"
+                                    },
+                                    {
+                                        "value": 3550,
+                                        "currencyCode": "AUD",
+                                        "code": "F1CA"
+                                    },
+                                    {
+                                        "value": 2770,
+                                        "currencyCode": "AUD",
+                                        "code": "IASE"
+                                    },
+                                    {
+                                        "value": 2540,
+                                        "currencyCode": "AUD",
+                                        "code": "KKEC"
+                                    },
+                                    {
+                                        "value": 2540,
+                                        "currencyCode": "AUD",
+                                        "code": "KKEM"
+                                    }
+                                ],
+                                "totalTaxes": {
+                                    "value": 26778,
+                                    "currencyCode": "AUD"
+                                },
+                                "surcharges": [
+                                    {
+                                        "value": 14999,
+                                        "currencyCode": "AUD",
+                                        "code": "Q"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "totalPrices": [
+                    {
+                        "base": {
+                            "value": 61000,
+                            "currencyCode": "AUD"
+                        },
+                        "total": {
+                            "value": 87778,
+                            "currencyCode": "AUD"
+                        },
+                        "totalTaxes": {
+                            "value": 26778,
+                            "currencyCode": "AUD"
+                        }
+                    }
+                ]
+            },
+            "bounds": [
+                {
+                    "airBoundId": "1",
+                    "originLocationCode": "SYD",
+                    "destinationLocationCode": "AKL",
+                    "flights": [
+                        {
+                            "id": "ST1",
+                            "cabin": "eco",
+                            "bookingClass": "O",
+                            "statusCode": "HK",
+                            "fareFamilyCode": "AUNZSALE",
+                            "commercialFareFamilyCode": "AUINTECO"
+                        }
+                    ],
+                    "duration": 11400
+                },
+                {
+                    "airBoundId": "2",
+                    "originLocationCode": "AKL",
+                    "destinationLocationCode": "SYD",
+                    "flights": [
+                        {
+                            "id": "ST2",
+                            "cabin": "eco",
+                            "bookingClass": "N",
+                            "statusCode": "HK",
+                            "fareFamilyCode": "AUNZSALE",
+                            "commercialFareFamilyCode": "AUINTECO"
+                        }
+                    ],
+                    "duration": 12900
+                }
+            ],
+            "fareInfos": [
+                {
+                    "fareClass": "NTMEA",
+                    "travelerIds": [
+                        "PT2"
+                    ],
+                    "flightIds": [
+                        "ST2"
+                    ]
+                },
+                {
+                    "fareClass": "OTMEA",
+                    "travelerIds": [
+                        "PT2"
+                    ],
+                    "flightIds": [
+                        "ST1"
+                    ]
+                }
+            ],
+            "freeCheckedBaggageAllowanceItems": [
+                {
+                    "details": {
+                        "type": "weight",
+                        "weightUnit": "kilogram",
+                        "quantity": 30
+                    },
+                    "flightIds": [
+                        "ST1"
+                    ],
+                    "travelerIds": [
+                        "PT2"
+                    ]
+                },
+                {
+                    "details": {
+                        "type": "weight",
+                        "weightUnit": "kilogram",
+                        "quantity": 30
+                    },
+                    "flightIds": [
+                        "ST2"
+                    ],
+                    "travelerIds": [
+                        "PT2"
+                    ]
+                }
+            ]
+        },
+        "travelers": [
+            {
+                "passengerTypeCode": "ADT",
+                "id": "PT2",
+                "names": [
+                    {
+                        "firstName": "Chong",
+                        "lastName": "Luettgen",
+                        "title": "MRS",
+                        "nameType": "universal",
+                        "isPreferred": true
+                    }
+                ]
+            }
+        ],
+        "contacts": [
+            {
+                "contactType": "Email",
+                "id": "OT3",
+                "travelerIds": [
+                    "PT2"
+                ],
+                "category": "other",
+                "contactType": "Email",
+                "purpose": "standard",
+                "address": "CHONG.LUETTGEN@TESTEMAIL.COM"
+            },
+            {
+                "contactType": "Phone",
+                "id": "OT4",
+                "category": "personal",
+                "contactType": "Phone",
+                "deviceType": "mobile",
+                "purpose": "standard",
+                "countryPhoneExtension": "61",
+                "number": "0427423532",
+                "freeFlowText": "0427423532"
+            }
+        ],
+        "paymentRecords": [
+            {
+                "id": "FPT15",
+                "paymentTransactions": [
+                    {
+                        "paymentMethod": {
+                            "paymentType": "PaymentCard",
+                            "paymentType": "PaymentCard",
+                            "vendorCode": "CA",
+                            "cardNumber": "XXXXXXXXXXXX0002",
+                            "expiryDate": "0330",
+                            "holderName": "JAMES SMITH"
+                        },
+                        "amount": {
+                            "value": 87778,
+                            "currencyCode": "AUD"
+                        }
+                    }
+                ],
+                "travelerIds": [
+                    "PT2"
+                ],
+                "flightIds": [
+                    "ST1",
+                    "ST2"
+                ]
+            }
+        ],
+        "orderEligibilities": {
+            "acknowledge": [
+                {
+                    "airBoundId": "1",
+                    "disruption": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "50006",
+                                "title": "No disruption to acknowledge."
+                            }
+                        ]
+                    },
+                    "waitlistConfirmation": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "39408",
+                                "title": "Acknowledge waitlist confirmation functionality is not enabled."
+                            }
+                        ]
+                    },
+                    "seats": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "39408",
+                                "title": "Acknowledge seat functionality is not enabled."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "airBoundId": "2",
+                    "disruption": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "50006",
+                                "title": "No disruption to acknowledge."
+                            }
+                        ]
+                    },
+                    "waitlistConfirmation": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "39408",
+                                "title": "Acknowledge waitlist confirmation functionality is not enabled."
+                            }
+                        ]
+                    },
+                    "seats": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "39408",
+                                "title": "Acknowledge seat functionality is not enabled."
+                            }
+                        ]
+                    }
+                }
+            ],
+            "cancel": {
+                "isEligible": false
+            },
+            "cancelAndRefund": {
+                "isEligible": false,
+                "nonEligibilityReasons": [
+                    {
+                        "code": "006",
+                        "title": "No e-tickets eligible for refund were found."
+                    }
+                ]
+            },
+            "change": [
+                {
+                    "airBoundId": "1",
+                    "flightIds": [
+                        "ST1"
+                    ],
+                    "isEligible": false,
+                    "nonEligibilityReason": "ticketProblem"
+                },
+                {
+                    "airBoundId": "2",
+                    "flightIds": [
+                        "ST2"
+                    ],
+                    "isEligible": false,
+                    "nonEligibilityReason": "ticketProblem"
+                }
+            ],
+            "nameChange": {
+                "nameModification": [
+                    {
+                        "travelerIds": [
+                            "PT2"
+                        ],
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "001",
+                                "title": "NAME UPDATE NOT ALLOWED"
+                            }
+                        ]
+                    }
+                ],
+                "passengerChange": [
+                    {
+                        "travelerIds": [
+                            "PT2"
+                        ],
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "011",
+                                "title": "PASSENGER CHANGE NOT ALLOWED"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "seatChange": [
+                {
+                    "isEligible": false,
+                    "nonEligibilityReasons": [
+                        {
+                            "code": "003",
+                            "title": "PNR NOT TICKETED"
+                        }
+                    ]
+                }
+            ],
+            "serviceChange": [
+                {
+                    "isEligible": false,
+                    "nonEligibilityReasons": [
+                        {
+                            "code": "024",
+                            "title": "SERVICE CHANGE NOT ALLOWED"
+                        },
+                        {
+                            "code": "003",
+                            "title": "PNR NOT TICKETED"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "dictionaries": {
+        "location": {
+            "AKL": {
+                "type": "airport",
+                "airportName": "AUCKLAND INTERNATIONAL",
+                "cityCode": "AKL",
+                "cityName": "AUCKLAND",
+                "countryCode": "NZ",
+                "timeZone": "UTC+1200"
+            },
+            "SYD": {
+                "type": "airport",
+                "airportName": "KINGSFORD SMITH",
+                "cityCode": "SYD",
+                "cityName": "SYDNEY",
+                "stateCode": "NS",
+                "countryCode": "AU",
+                "timeZone": "UTC+1000"
+            }
+        },
+        "country": {
+            "AU": "AUSTRALIA",
+            "NZ": "NEW ZEALAND"
+        },
+        "airline": {
+            "QF": "QANTAS AIRWAYS"
+        },
+        "aircraft": {
+            "73H": "BOEING 737-800 (WINGLETS)"
+        },
+        "flight": {
+            "ST2": {
+                "marketingAirlineCode": "QF",
+                "operatingAirlineCode": "QF",
+                "marketingFlightNumber": "140",
+                "operatingAirlineFlightNumber": "140",
+                "departure": {
+                    "locationCode": "AKL",
+                    "dateTime": "2026-01-03T06:00:00.000+13:00",
+                    "terminal": "I"
+                },
+                "arrival": {
+                    "locationCode": "SYD",
+                    "dateTime": "2026-01-03T07:35:00.000+11:00",
+                    "terminal": "1"
+                },
+                "aircraftCode": "73H",
+                "duration": 12900,
+                "isOpenSegment": false,
+                "isInformational": false,
+                "secureFlightIndicator": false,
+                "meals": {
+                    "bookingClass": "N",
+                    "mealCodes": [
+                        "H"
+                    ]
+                },
+                "flightStatus": "scheduled",
+                "aircraftConfigurationVersion": "73R"
+            },
+            "ST1": {
+                "marketingAirlineCode": "QF",
+                "operatingAirlineCode": "QF",
+                "marketingFlightNumber": "141",
+                "operatingAirlineFlightNumber": "141",
+                "departure": {
+                    "locationCode": "SYD",
+                    "dateTime": "2025-12-04T07:05:00.000+11:00",
+                    "terminal": "1"
+                },
+                "arrival": {
+                    "locationCode": "AKL",
+                    "dateTime": "2025-12-04T12:15:00.000+13:00",
+                    "terminal": "I"
+                },
+                "aircraftCode": "73H",
+                "duration": 11400,
+                "isOpenSegment": false,
+                "isInformational": false,
+                "secureFlightIndicator": false,
+                "meals": {
+                    "bookingClass": "O",
+                    "mealCodes": [
+                        "H"
+                    ]
+                },
+                "flightStatus": "scheduled",
+                "aircraftConfigurationVersion": "73R"
+            }
+        },
+        "tax": {
+            "IASE": "IASE",
+            "F1CA": "F1CA",
+            "WYDE": "WYDE",
+            "KKEM": "KKEM",
+            "KKEC": "KKEC",
+            "AUDP": "AUDP"
+        },
+        "currency": {
+            "AUD": {
+                "name": "AUSTRALIAN DLR",
+                "decimalPlaces": 2
+            }
+        },
+        "bookingStatus": {
+            "HK": {
+                "name": "Holding confirmed"
+            }
+        },
+        "meal": {
+            "H": "HOT MEAL"
+        }
+    }
+}
+Request Details:
+Endpoint: POST https://a1674-connect-api-test.dev.app.qfplatform.net/v1/orders/search
+Query Parameters: null
+Headers: null
+Request Body: {
+  "orderId" : "FBJ3M4",
+  "lang" : null,
+  "lastName" : "Luettgen",
+  "firstName" : null,
+  "showOrderEligibilities" : true,
+  "include" : null,
+  "checkServicesAndSeatsIssuanceCurrency" : false
+}
+Response Details: 
+Response Status Code: 200
+Response Body: {
+    "warnings": [
+        {
+            "code": "41713",
+            "title": "TICKET RECONCILIATION NEEDED",
+            "detail": "Ticket reconciliation needed"
+        },
+        {
+            "code": "65021",
+            "title": "ORDER CONTAINS UNCONFIRMED PAYMENT RECORDS",
+            "detail": "The following payments records are not confirmed: FPT15"
+        }
+    ],
+    "data": {
+        "id": "FBJ3M4",
+        "creationPointOfSale": {
+            "pointOfSaleId": "SYDQF08WW",
+            "countryCode": "AU"
+        },
+        "creationDateTime": "2025-08-06T00:27:00.000Z",
+        "lastModificationDateTime": "2025-08-06T00:27:00.000Z",
+        "expirationDateTime": "2025-08-07T00:27:00.000Z",
+        "isGroupBooking": false,
+        "air": {
+            "prices": {
+                "unitPrices": [
+                    {
+                        "travelerIds": [
+                            "PT2"
+                        ],
+                        "flightIds": [
+                            "ST1",
+                            "ST2"
+                        ],
+                        "prices": [
+                            {
+                                "base": {
+                                    "value": 61000,
+                                    "currencyCode": "AUD"
+                                },
+                                "total": {
+                                    "value": 87778,
+                                    "currencyCode": "AUD"
+                                },
+                                "taxes": [
+                                    {
+                                        "value": 7000,
+                                        "currencyCode": "AUD",
+                                        "code": "AUDP"
+                                    },
+                                    {
+                                        "value": 8378,
+                                        "currencyCode": "AUD",
+                                        "code": "WYDE"
+                                    },
+                                    {
+                                        "value": 3550,
+                                        "currencyCode": "AUD",
+                                        "code": "F1CA"
+                                    },
+                                    {
+                                        "value": 2770,
+                                        "currencyCode": "AUD",
+                                        "code": "IASE"
+                                    },
+                                    {
+                                        "value": 2540,
+                                        "currencyCode": "AUD",
+                                        "code": "KKEC"
+                                    },
+                                    {
+                                        "value": 2540,
+                                        "currencyCode": "AUD",
+                                        "code": "KKEM"
+                                    }
+                                ],
+                                "totalTaxes": {
+                                    "value": 26778,
+                                    "currencyCode": "AUD"
+                                },
+                                "surcharges": [
+                                    {
+                                        "value": 14999,
+                                        "currencyCode": "AUD",
+                                        "code": "Q"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "totalPrices": [
+                    {
+                        "base": {
+                            "value": 61000,
+                            "currencyCode": "AUD"
+                        },
+                        "total": {
+                            "value": 87778,
+                            "currencyCode": "AUD"
+                        },
+                        "totalTaxes": {
+                            "value": 26778,
+                            "currencyCode": "AUD"
+                        }
+                    }
+                ]
+            },
+            "bounds": [
+                {
+                    "airBoundId": "1",
+                    "originLocationCode": "SYD",
+                    "destinationLocationCode": "AKL",
+                    "flights": [
+                        {
+                            "id": "ST1",
+                            "cabin": "eco",
+                            "bookingClass": "O",
+                            "statusCode": "HK",
+                            "fareFamilyCode": "AUNZSALE",
+                            "commercialFareFamilyCode": "AUINTECO"
+                        }
+                    ],
+                    "duration": 11400
+                },
+                {
+                    "airBoundId": "2",
+                    "originLocationCode": "AKL",
+                    "destinationLocationCode": "SYD",
+                    "flights": [
+                        {
+                            "id": "ST2",
+                            "cabin": "eco",
+                            "bookingClass": "N",
+                            "statusCode": "HK",
+                            "fareFamilyCode": "AUNZSALE",
+                            "commercialFareFamilyCode": "AUINTECO"
+                        }
+                    ],
+                    "duration": 12900
+                }
+            ],
+            "fareInfos": [
+                {
+                    "fareClass": "NTMEA",
+                    "travelerIds": [
+                        "PT2"
+                    ],
+                    "flightIds": [
+                        "ST2"
+                    ]
+                },
+                {
+                    "fareClass": "OTMEA",
+                    "travelerIds": [
+                        "PT2"
+                    ],
+                    "flightIds": [
+                        "ST1"
+                    ]
+                }
+            ],
+            "freeCheckedBaggageAllowanceItems": [
+                {
+                    "details": {
+                        "type": "weight",
+                        "weightUnit": "kilogram",
+                        "quantity": 30
+                    },
+                    "flightIds": [
+                        "ST1"
+                    ],
+                    "travelerIds": [
+                        "PT2"
+                    ]
+                },
+                {
+                    "details": {
+                        "type": "weight",
+                        "weightUnit": "kilogram",
+                        "quantity": 30
+                    },
+                    "flightIds": [
+                        "ST2"
+                    ],
+                    "travelerIds": [
+                        "PT2"
+                    ]
+                }
+            ]
+        },
+        "travelers": [
+            {
+                "passengerTypeCode": "ADT",
+                "id": "PT2",
+                "names": [
+                    {
+                        "firstName": "Chong",
+                        "lastName": "Luettgen",
+                        "title": "MRS",
+                        "nameType": "universal",
+                        "isPreferred": true
+                    }
+                ]
+            }
+        ],
+        "contacts": [
+            {
+                "contactType": "Email",
+                "id": "OT3",
+                "travelerIds": [
+                    "PT2"
+                ],
+                "category": "other",
+                "contactType": "Email",
+                "purpose": "standard",
+                "address": "CHONG.LUETTGEN@TESTEMAIL.COM"
+            },
+            {
+                "contactType": "Phone",
+                "id": "OT4",
+                "category": "personal",
+                "contactType": "Phone",
+                "deviceType": "mobile",
+                "purpose": "standard",
+                "countryPhoneExtension": "61",
+                "number": "0427423532",
+                "freeFlowText": "0427423532"
+            }
+        ],
+        "paymentRecords": [
+            {
+                "id": "FPT15",
+                "paymentTransactions": [
+                    {
+                        "paymentMethod": {
+                            "paymentType": "PaymentCard",
+                            "paymentType": "PaymentCard",
+                            "vendorCode": "CA",
+                            "cardNumber": "XXXXXXXXXXXX0002",
+                            "expiryDate": "0330",
+                            "holderName": "JAMES SMITH"
+                        },
+                        "amount": {
+                            "value": 87778,
+                            "currencyCode": "AUD"
+                        }
+                    }
+                ],
+                "travelerIds": [
+                    "PT2"
+                ],
+                "flightIds": [
+                    "ST1",
+                    "ST2"
+                ]
+            }
+        ],
+        "orderEligibilities": {
+            "acknowledge": [
+                {
+                    "airBoundId": "1",
+                    "disruption": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "50006",
+                                "title": "No disruption to acknowledge."
+                            }
+                        ]
+                    },
+                    "waitlistConfirmation": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "39408",
+                                "title": "Acknowledge waitlist confirmation functionality is not enabled."
+                            }
+                        ]
+                    },
+                    "seats": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "39408",
+                                "title": "Acknowledge seat functionality is not enabled."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "airBoundId": "2",
+                    "disruption": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "50006",
+                                "title": "No disruption to acknowledge."
+                            }
+                        ]
+                    },
+                    "waitlistConfirmation": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "39408",
+                                "title": "Acknowledge waitlist confirmation functionality is not enabled."
+                            }
+                        ]
+                    },
+                    "seats": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "39408",
+                                "title": "Acknowledge seat functionality is not enabled."
+                            }
+                        ]
+                    }
+                }
+            ],
+            "cancel": {
+                "isEligible": false
+            },
+            "cancelAndRefund": {
+                "isEligible": false,
+                "nonEligibilityReasons": [
+                    {
+                        "code": "006",
+                        "title": "No e-tickets eligible for refund were found."
+                    }
+                ]
+            },
+            "change": [
+                {
+                    "airBoundId": "1",
+                    "flightIds": [
+                        "ST1"
+                    ],
+                    "isEligible": false,
+                    "nonEligibilityReason": "ticketProblem"
+                },
+                {
+                    "airBoundId": "2",
+                    "flightIds": [
+                        "ST2"
+                    ],
+                    "isEligible": false,
+                    "nonEligibilityReason": "ticketProblem"
+                }
+            ],
+            "nameChange": {
+                "nameModification": [
+                    {
+                        "travelerIds": [
+                            "PT2"
+                        ],
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "001",
+                                "title": "NAME UPDATE NOT ALLOWED"
+                            }
+                        ]
+                    }
+                ],
+                "passengerChange": [
+                    {
+                        "travelerIds": [
+                            "PT2"
+                        ],
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "011",
+                                "title": "PASSENGER CHANGE NOT ALLOWED"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "seatChange": [
+                {
+                    "isEligible": false,
+                    "nonEligibilityReasons": [
+                        {
+                            "code": "003",
+                            "title": "PNR NOT TICKETED"
+                        }
+                    ]
+                }
+            ],
+            "serviceChange": [
+                {
+                    "isEligible": false,
+                    "nonEligibilityReasons": [
+                        {
+                            "code": "024",
+                            "title": "SERVICE CHANGE NOT ALLOWED"
+                        },
+                        {
+                            "code": "003",
+                            "title": "PNR NOT TICKETED"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "dictionaries": {
+        "location": {
+            "AKL": {
+                "type": "airport",
+                "airportName": "AUCKLAND INTERNATIONAL",
+                "cityCode": "AKL",
+                "cityName": "AUCKLAND",
+                "countryCode": "NZ",
+                "timeZone": "UTC+1200"
+            },
+            "SYD": {
+                "type": "airport",
+                "airportName": "KINGSFORD SMITH",
+                "cityCode": "SYD",
+                "cityName": "SYDNEY",
+                "stateCode": "NS",
+                "countryCode": "AU",
+                "timeZone": "UTC+1000"
+            }
+        },
+        "country": {
+            "AU": "AUSTRALIA",
+            "NZ": "NEW ZEALAND"
+        },
+        "airline": {
+            "QF": "QANTAS AIRWAYS"
+        },
+        "aircraft": {
+            "73H": "BOEING 737-800 (WINGLETS)"
+        },
+        "flight": {
+            "ST2": {
+                "marketingAirlineCode": "QF",
+                "operatingAirlineCode": "QF",
+                "marketingFlightNumber": "140",
+                "operatingAirlineFlightNumber": "140",
+                "departure": {
+                    "locationCode": "AKL",
+                    "dateTime": "2026-01-03T06:00:00.000+13:00",
+                    "terminal": "I"
+                },
+                "arrival": {
+                    "locationCode": "SYD",
+                    "dateTime": "2026-01-03T07:35:00.000+11:00",
+                    "terminal": "1"
+                },
+                "aircraftCode": "73H",
+                "duration": 12900,
+                "isOpenSegment": false,
+                "isInformational": false,
+                "secureFlightIndicator": false,
+                "meals": {
+                    "bookingClass": "N",
+                    "mealCodes": [
+                        "H"
+                    ]
+                },
+                "flightStatus": "scheduled",
+                "aircraftConfigurationVersion": "73R"
+            },
+            "ST1": {
+                "marketingAirlineCode": "QF",
+                "operatingAirlineCode": "QF",
+                "marketingFlightNumber": "141",
+                "operatingAirlineFlightNumber": "141",
+                "departure": {
+                    "locationCode": "SYD",
+                    "dateTime": "2025-12-04T07:05:00.000+11:00",
+                    "terminal": "1"
+                },
+                "arrival": {
+                    "locationCode": "AKL",
+                    "dateTime": "2025-12-04T12:15:00.000+13:00",
+                    "terminal": "I"
+                },
+                "aircraftCode": "73H",
+                "duration": 11400,
+                "isOpenSegment": false,
+                "isInformational": false,
+                "secureFlightIndicator": false,
+                "meals": {
+                    "bookingClass": "O",
+                    "mealCodes": [
+                        "H"
+                    ]
+                },
+                "flightStatus": "scheduled",
+                "aircraftConfigurationVersion": "73R"
+            }
+        },
+        "tax": {
+            "IASE": "IASE",
+            "F1CA": "F1CA",
+            "WYDE": "WYDE",
+            "KKEM": "KKEM",
+            "KKEC": "KKEC",
+            "AUDP": "AUDP"
+        },
+        "currency": {
+            "AUD": {
+                "name": "AUSTRALIAN DLR",
+                "decimalPlaces": 2
+            }
+        },
+        "bookingStatus": {
+            "HK": {
+                "name": "Holding confirmed"
+            }
+        },
+        "meal": {
+            "H": "HOT MEAL"
+        }
+    }
+}
+Request Details:
+Endpoint: GET https://test.airlines.api.amadeus.com/v2/purchase/orders/FBJ3M4
+Query Parameters: {lastName=Luettgen, showOrderEligibilities=true}
+Headers: null
+Request Body: No Request body for this endpoint
+Response Details: 
+Response Status Code: 200
+Response Body: {
+    "warnings": [
+        {
+            "code": "41713",
+            "title": "TICKET RECONCILIATION NEEDED",
+            "detail": "Ticket reconciliation needed"
+        },
+        {
+            "code": "65021",
+            "title": "ORDER CONTAINS UNCONFIRMED PAYMENT RECORDS",
+            "detail": "The following payments records are not confirmed: FPT15"
+        }
+    ],
+    "data": {
+        "id": "FBJ3M4",
+        "creationPointOfSale": {
+            "pointOfSaleId": "SYDQF08WW",
+            "countryCode": "AU"
+        },
+        "creationDateTime": "2025-08-06T00:27:00.000Z",
+        "lastModificationDateTime": "2025-08-06T00:27:00.000Z",
+        "expirationDateTime": "2025-08-07T00:27:00.000Z",
+        "isGroupBooking": false,
+        "air": {
+            "prices": {
+                "unitPrices": [
+                    {
+                        "travelerIds": [
+                            "PT2"
+                        ],
+                        "flightIds": [
+                            "ST1",
+                            "ST2"
+                        ],
+                        "prices": [
+                            {
+                                "base": {
+                                    "value": 61000,
+                                    "currencyCode": "AUD"
+                                },
+                                "total": {
+                                    "value": 87778,
+                                    "currencyCode": "AUD"
+                                },
+                                "taxes": [
+                                    {
+                                        "value": 7000,
+                                        "currencyCode": "AUD",
+                                        "code": "AUDP"
+                                    },
+                                    {
+                                        "value": 8378,
+                                        "currencyCode": "AUD",
+                                        "code": "WYDE"
+                                    },
+                                    {
+                                        "value": 3550,
+                                        "currencyCode": "AUD",
+                                        "code": "F1CA"
+                                    },
+                                    {
+                                        "value": 2770,
+                                        "currencyCode": "AUD",
+                                        "code": "IASE"
+                                    },
+                                    {
+                                        "value": 2540,
+                                        "currencyCode": "AUD",
+                                        "code": "KKEC"
+                                    },
+                                    {
+                                        "value": 2540,
+                                        "currencyCode": "AUD",
+                                        "code": "KKEM"
+                                    }
+                                ],
+                                "totalTaxes": {
+                                    "value": 26778,
+                                    "currencyCode": "AUD"
+                                },
+                                "surcharges": [
+                                    {
+                                        "value": 14999,
+                                        "currencyCode": "AUD",
+                                        "code": "Q"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "totalPrices": [
+                    {
+                        "base": {
+                            "value": 61000,
+                            "currencyCode": "AUD"
+                        },
+                        "total": {
+                            "value": 87778,
+                            "currencyCode": "AUD"
+                        },
+                        "totalTaxes": {
+                            "value": 26778,
+                            "currencyCode": "AUD"
+                        }
+                    }
+                ]
+            },
+            "bounds": [
+                {
+                    "airBoundId": "1",
+                    "originLocationCode": "SYD",
+                    "destinationLocationCode": "AKL",
+                    "flights": [
+                        {
+                            "id": "ST1",
+                            "cabin": "eco",
+                            "bookingClass": "O",
+                            "statusCode": "HK",
+                            "fareFamilyCode": "AUNZSALE",
+                            "commercialFareFamilyCode": "AUINTECO"
+                        }
+                    ],
+                    "duration": 11400
+                },
+                {
+                    "airBoundId": "2",
+                    "originLocationCode": "AKL",
+                    "destinationLocationCode": "SYD",
+                    "flights": [
+                        {
+                            "id": "ST2",
+                            "cabin": "eco",
+                            "bookingClass": "N",
+                            "statusCode": "HK",
+                            "fareFamilyCode": "AUNZSALE",
+                            "commercialFareFamilyCode": "AUINTECO"
+                        }
+                    ],
+                    "duration": 12900
+                }
+            ],
+            "fareInfos": [
+                {
+                    "fareClass": "NTMEA",
+                    "travelerIds": [
+                        "PT2"
+                    ],
+                    "flightIds": [
+                        "ST2"
+                    ]
+                },
+                {
+                    "fareClass": "OTMEA",
+                    "travelerIds": [
+                        "PT2"
+                    ],
+                    "flightIds": [
+                        "ST1"
+                    ]
+                }
+            ],
+            "freeCheckedBaggageAllowanceItems": [
+                {
+                    "details": {
+                        "type": "weight",
+                        "weightUnit": "kilogram",
+                        "quantity": 30
+                    },
+                    "flightIds": [
+                        "ST1"
+                    ],
+                    "travelerIds": [
+                        "PT2"
+                    ]
+                },
+                {
+                    "details": {
+                        "type": "weight",
+                        "weightUnit": "kilogram",
+                        "quantity": 30
+                    },
+                    "flightIds": [
+                        "ST2"
+                    ],
+                    "travelerIds": [
+                        "PT2"
+                    ]
+                }
+            ]
+        },
+        "travelers": [
+            {
+                "passengerTypeCode": "ADT",
+                "id": "PT2",
+                "names": [
+                    {
+                        "firstName": "Chong",
+                        "lastName": "Luettgen",
+                        "title": "MRS",
+                        "nameType": "universal",
+                        "isPreferred": true
+                    }
+                ]
+            }
+        ],
+        "contacts": [
+            {
+                "id": "OT3",
+                "travelerIds": [
+                    "PT2"
+                ],
+                "category": "other",
+                "contactType": "Email",
+                "purpose": "standard",
+                "address": "CHONG.LUETTGEN@TESTEMAIL.COM"
+            },
+            {
+                "id": "OT4",
+                "category": "personal",
+                "contactType": "Phone",
+                "deviceType": "mobile",
+                "purpose": "standard",
+                "countryPhoneExtension": "61",
+                "number": "0427423532",
+                "freeFlowText": "0427423532"
+            }
+        ],
+        "paymentRecords": [
+            {
+                "id": "FPT15",
+                "paymentTransactions": [
+                    {
+                        "paymentMethod": {
+                            "paymentType": "PaymentCard",
+                            "vendorCode": "CA",
+                            "cardNumber": "XXXXXXXXXXXX0002",
+                            "expiryDate": "0330",
+                            "holderName": "JAMES SMITH"
+                        },
+                        "amount": {
+                            "value": 87778,
+                            "currencyCode": "AUD"
+                        }
+                    }
+                ],
+                "travelerIds": [
+                    "PT2"
+                ],
+                "flightIds": [
+                    "ST2",
+                    "ST1"
+                ]
+            }
+        ],
+        "orderEligibilities": {
+            "acknowledge": [
+                {
+                    "airBoundId": "1",
+                    "disruption": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "50006",
+                                "title": "No disruption to acknowledge."
+                            }
+                        ]
+                    },
+                    "waitlistConfirmation": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "39408",
+                                "title": "Acknowledge waitlist confirmation functionality is not enabled."
+                            }
+                        ]
+                    },
+                    "seats": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "39408",
+                                "title": "Acknowledge seat functionality is not enabled."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "airBoundId": "2",
+                    "disruption": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "50006",
+                                "title": "No disruption to acknowledge."
+                            }
+                        ]
+                    },
+                    "waitlistConfirmation": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "39408",
+                                "title": "Acknowledge waitlist confirmation functionality is not enabled."
+                            }
+                        ]
+                    },
+                    "seats": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "39408",
+                                "title": "Acknowledge seat functionality is not enabled."
+                            }
+                        ]
+                    }
+                }
+            ],
+            "cancel": {
+                "isEligible": false
+            },
+            "cancelAndRefund": {
+                "isEligible": false,
+                "nonEligibilityReasons": [
+                    {
+                        "code": "006",
+                        "title": "No e-tickets eligible for refund were found."
+                    }
+                ]
+            },
+            "change": [
+                {
+                    "airBoundId": "1",
+                    "flightIds": [
+                        "ST1"
+                    ],
+                    "isEligible": false,
+                    "nonEligibilityReason": "ticketProblem"
+                },
+                {
+                    "airBoundId": "2",
+                    "flightIds": [
+                        "ST2"
+                    ],
+                    "isEligible": false,
+                    "nonEligibilityReason": "ticketProblem"
+                }
+            ],
+            "nameChange": {
+                "nameModification": [
+                    {
+                        "travelerIds": [
+                            "PT2"
+                        ],
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "001",
+                                "title": "NAME UPDATE NOT ALLOWED"
+                            }
+                        ]
+                    }
+                ],
+                "passengerChange": [
+                    {
+                        "travelerIds": [
+                            "PT2"
+                        ],
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "011",
+                                "title": "PASSENGER CHANGE NOT ALLOWED"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "seatChange": [
+                {
+                    "isEligible": false,
+                    "nonEligibilityReasons": [
+                        {
+                            "code": "003",
+                            "title": "PNR NOT TICKETED"
+                        }
+                    ]
+                }
+            ],
+            "serviceChange": [
+                {
+                    "isEligible": false,
+                    "nonEligibilityReasons": [
+                        {
+                            "code": "024",
+                            "title": "SERVICE CHANGE NOT ALLOWED"
+                        },
+                        {
+                            "code": "003",
+                            "title": "PNR NOT TICKETED"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "dictionaries": {
+        "location": {
+            "AKL": {
+                "type": "airport",
+                "airportName": "AUCKLAND INTERNATIONAL",
+                "cityCode": "AKL",
+                "cityName": "AUCKLAND",
+                "countryCode": "NZ",
+                "timeZone": "UTC+1200"
+            },
+            "SYD": {
+                "type": "airport",
+                "airportName": "KINGSFORD SMITH",
+                "cityCode": "SYD",
+                "cityName": "SYDNEY",
+                "stateCode": "NS",
+                "countryCode": "AU",
+                "timeZone": "UTC+1000"
+            }
+        },
+        "country": {
+            "AU": "AUSTRALIA",
+            "NZ": "NEW ZEALAND"
+        },
+        "airline": {
+            "QF": "QANTAS AIRWAYS"
+        },
+        "aircraft": {
+            "73H": "BOEING 737-800 (WINGLETS)"
+        },
+        "flight": {
+            "ST2": {
+                "marketingAirlineCode": "QF",
+                "operatingAirlineCode": "QF",
+                "marketingFlightNumber": "140",
+                "operatingAirlineFlightNumber": "140",
+                "departure": {
+                    "locationCode": "AKL",
+                    "dateTime": "2026-01-03T06:00:00.000+13:00",
+                    "terminal": "I"
+                },
+                "arrival": {
+                    "locationCode": "SYD",
+                    "dateTime": "2026-01-03T07:35:00.000+11:00",
+                    "terminal": "1"
+                },
+                "aircraftCode": "73H",
+                "duration": 12900,
+                "isOpenSegment": false,
+                "isInformational": false,
+                "secureFlightIndicator": false,
+                "meals": {
+                    "bookingClass": "N",
+                    "mealCodes": [
+                        "H"
+                    ]
+                },
+                "flightStatus": "scheduled",
+                "aircraftConfigurationVersion": "73R"
+            },
+            "ST1": {
+                "marketingAirlineCode": "QF",
+                "operatingAirlineCode": "QF",
+                "marketingFlightNumber": "141",
+                "operatingAirlineFlightNumber": "141",
+                "departure": {
+                    "locationCode": "SYD",
+                    "dateTime": "2025-12-04T07:05:00.000+11:00",
+                    "terminal": "1"
+                },
+                "arrival": {
+                    "locationCode": "AKL",
+                    "dateTime": "2025-12-04T12:15:00.000+13:00",
+                    "terminal": "I"
+                },
+                "aircraftCode": "73H",
+                "duration": 11400,
+                "isOpenSegment": false,
+                "isInformational": false,
+                "secureFlightIndicator": false,
+                "meals": {
+                    "bookingClass": "O",
+                    "mealCodes": [
+                        "H"
+                    ]
+                },
+                "flightStatus": "scheduled",
+                "aircraftConfigurationVersion": "73R"
+            }
+        },
+        "tax": {
+            "IASE": "IASE",
+            "F1CA": "F1CA",
+            "WYDE": "WYDE",
+            "KKEM": "KKEM",
+            "KKEC": "KKEC",
+            "AUDP": "AUDP"
+        },
+        "currency": {
+            "AUD": {
+                "name": "AUSTRALIAN DLR",
+                "decimalPlaces": 2
+            }
+        },
+        "bookingStatus": {
+            "HK": {
+                "name": "Holding confirmed"
+            }
+        },
+        "meal": {
+            "H": "HOT MEAL"
+        }
+    }
+}

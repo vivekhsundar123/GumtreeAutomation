@@ -1,0 +1,2 @@
+origin	destination	departure_NoOfDaysFromToday	returnFlight	commercialFareFamilies
+SYD	AKL	120	true	AUINTECO,AUINTBUS

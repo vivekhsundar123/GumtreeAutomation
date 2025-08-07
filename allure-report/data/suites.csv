@@ -1,0 +1,10 @@
+"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
+"passed","Wed Aug 06 00:26:59 GMT 2025","Wed Aug 06 00:27:23 GMT 2025","24393","","Connect API Orders endpoint","","GetOrder_TC_01_Verify if the Connect API get orders endpoint is working as expected when the order details are provided","","GetOrder_TC_01_Verify if the Connect API get orders endpoint is working as expected when the order details are provided","  As a connect api user,
+  I want to verify the functionality of the Connect API Orders endpoints as per the requirements
+  so that upstream systems can interact with the Connect API Orders endpoints effectively."
+"passed","Wed Aug 06 00:27:23 GMT 2025","Wed Aug 06 00:27:44 GMT 2025","20360","","Connect API Orders endpoint","","GetOrder_TC_02_Verify if the Connect API get orders endpoint is working as expected when the order details are not provided","","GetOrder_TC_02_Verify if the Connect API get orders endpoint is working as expected when the order details are not provided","  As a connect api user,
+  I want to verify the functionality of the Connect API Orders endpoints as per the requirements
+  so that upstream systems can interact with the Connect API Orders endpoints effectively."
+"passed","Wed Aug 06 00:27:44 GMT 2025","Wed Aug 06 00:28:05 GMT 2025","21271","","Connect API Regulatory Details endpoint","","AddRegulatoryAddressDetails_TC_01_Verify if the Connect API add regulatory details endpoint is working as expected when address is provided","","AddRegulatoryAddressDetails_TC_01_Verify if the Connect API add regulatory details endpoint is working as expected when address is provided","  As a connect api user,
+  I want to verify the functionality of the Connect API Regulatory Details endpoints as per the requirements
+  so that upstream systems can interact with the Connect API Regulatory Details endpoints effectively."
